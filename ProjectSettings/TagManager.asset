@@ -8,6 +8,8 @@ TagManager:
   - keybaord
   - mouse
   - pickUpable
+  - button
+  - buttonLight
   layers:
   - Default
   - TransparentFX
@@ -25,7 +27,7 @@ TagManager:
   - item
   - Controler
   - Finger
-  - 
+  - Buttons
   - 
   - 
   - 

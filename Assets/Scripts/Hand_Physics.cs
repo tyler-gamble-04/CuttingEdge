@@ -1,14 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 public class Hand_Physics : MonoBehaviour
 {
     public Transform target;
     public float changeDistance = 0;
     public bool isTouching;
+    public float intensity;
+    public float duration;
+    public bool dontVibrate;
+    public XRDirectInteractor controller;
 
-    // Start is called before the first frame update
+
 
 
     // Update is called once per frame
@@ -20,6 +25,12 @@ public class Hand_Physics : MonoBehaviour
             {
                 transform.parent = target.parent.parent;
             }
+            
+            if (dontVibrate == false)
+            {
+                StartCoroutine(touch());
+            }
+           
             GetComponent<Rigidbody>().velocity = (target.position - transform.position) / Time.fixedDeltaTime;
             transform.GetComponent<Rigidbody>().isKinematic = false;
 
@@ -63,5 +74,20 @@ public class Hand_Physics : MonoBehaviour
 
         isTouching = false;
         
+    }
+
+    IEnumerator touch()
+    {
+        dontVibrate = true;
+        float trueIntensity = Vector3.Distance(target.position, transform.position) * intensity;
+        if (trueIntensity > 1)
+        {
+            trueIntensity = 1;
+        }
+
+        Debug.Log(trueIntensity);
+        controller.SendHapticImpulse(trueIntensity, duration);
+        yield return new WaitForSecondsRealtime(duration);
+        dontVibrate = false;
     }
 }
