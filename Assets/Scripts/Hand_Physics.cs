@@ -85,7 +85,6 @@ public class Hand_Physics : MonoBehaviour
             trueIntensity = 1;
         }
 
-        Debug.Log(trueIntensity);
         controller.SendHapticImpulse(trueIntensity, duration);
         yield return new WaitForSecondsRealtime(duration);
         dontVibrate = false;

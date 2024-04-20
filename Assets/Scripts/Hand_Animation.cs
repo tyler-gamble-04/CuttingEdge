@@ -202,7 +202,7 @@ public class Hand_Animation : MonoBehaviour
     {
         if (isHolding == true)
         {
-            if (other.gameObject.GetComponent<XRGrabInteractable>() == true)
+            if (other.gameObject.GetComponent<XRGrabInteractable2>() == true || other.gameObject.GetComponent<XRGrabInteractable>() == true)
             {
                 Item = other.gameObject;
                 
