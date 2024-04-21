@@ -10,7 +10,6 @@ public class XRGrabInteractable2 : XRGrabInteractable
     public Transform socketTransform;
     protected override void OnSelectEntering(SelectEnterEventArgs args)
     {
-        Debug.Log(args.interactorObject.transform.name);
         if(args.interactorObject.transform.CompareTag("Left Hand"))
         {
             attachTransform = leftTransform;
@@ -29,4 +28,5 @@ public class XRGrabInteractable2 : XRGrabInteractable
         }
         base.OnSelectEntering(args);
     }
+
 }

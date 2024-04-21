@@ -187,13 +187,13 @@ public class Hand_Animation : MonoBehaviour
     {
         isHolding = true;
         Item = interactable.GetOldestInteractableSelected().GetAttachTransform(interactable).parent.gameObject;
-        Item.layer = 7;
+        ChangeLayers(Item, 7);
 
     }
 
     public void OnDroped()
     {
-        Item.layer = 7;
+        ChangeLayers(Item, 7);
         isHolding = false;
         StartCoroutine(WaitToDrop());
     }
@@ -213,13 +213,30 @@ public class Hand_Animation : MonoBehaviour
 
     IEnumerator WaitToDrop()
     {
+        if (isHolding == false)
+        {
+            ChangeLayers(Item, 18);
+        }
         yield return new WaitForSecondsRealtime(1);
         if (isHolding == false)
         {
-            Item.layer = 13;
+            ChangeLayers(Item, 13);
             Item = null;
         }
     }
 
 
+
+    void ChangeLayers(GameObject obj, int layer)
+    {
+        // Change the layer of the current game object
+        obj.layer = layer;
+
+        // Iterate through each child
+        foreach (Transform child in obj.transform)
+        {
+            // Recursively call this function for each child
+            ChangeLayers(child.gameObject, layer);
+        }
+    }
 }
