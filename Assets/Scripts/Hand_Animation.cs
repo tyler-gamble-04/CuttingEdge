@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using UnityEngine.InputSystem;
 using Unity.PlasticSCM.Editor.WebApi;
 using UnityEngine.XR.Interaction.Toolkit;
+using Unity.VisualScripting;
 
 public class Hand_Animation : MonoBehaviour
 {
@@ -185,6 +186,7 @@ public class Hand_Animation : MonoBehaviour
 
     public void OnPickup()
     {
+
         isHolding = true;
         Item = interactable.GetOldestInteractableSelected().GetAttachTransform(interactable).parent.gameObject;
         ChangeLayers(Item, 7);
@@ -217,7 +219,7 @@ public class Hand_Animation : MonoBehaviour
         {
             ChangeLayers(Item, 18);
         }
-        yield return new WaitForSecondsRealtime(1);
+        yield return new WaitForSecondsRealtime(0.5f);
         if (isHolding == false)
         {
             ChangeLayers(Item, 13);
@@ -229,6 +231,15 @@ public class Hand_Animation : MonoBehaviour
 
     void ChangeLayers(GameObject obj, int layer)
     {
+
+        if (Item.tag == "moveable" && layer != 13 && obj.GetComponent<FixedJoint>())
+        {
+            obj.GetComponent<FixedJoint>().connectedBody.gameObject.layer = 20;
+        }
+        else if((Item.tag == "moveable" && layer == 13) && obj.GetComponent<FixedJoint>())
+        {
+            obj.GetComponent<FixedJoint>().connectedBody.gameObject.layer = 21;
+        }
         // Change the layer of the current game object
         obj.layer = layer;
 

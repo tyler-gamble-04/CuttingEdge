@@ -12,6 +12,7 @@ TagManager:
   - buttonLight
   - Left Hand
   - Right Hand
+  - moveable
   layers:
   - Default
   - TransparentFX
@@ -33,8 +34,8 @@ TagManager:
   - Socket
   - Item2
   - Locked
-  - 
-  - 
+  - Draw
+  - Table
   - 
   - 
   - 

@@ -6,41 +6,93 @@ public class KeyboardMouse : MonoBehaviour
 {
     bool keyboard = false;
     bool mouse = false;
+    bool pcOn = false;
     public Renderer keyboardR;
     public Renderer mouseR;
-    public GameObject screen;
+    public Renderer screen;
+    public Renderer powerButton;
+    public Material greenLight;
+    public Material redLight;
+    public Material connect;
+    public Material connectMouse;
+    public Material connectKeyboard;
+    public Material puzzel;
+    private Material startMat;
     // Start is called before the first frame update
     public void KeyboardDown()
     {
         keyboard = true;
-        keyboardR.enabled = false;
+      //  keyboardR.enabled = false;
     }
     public void KeyboardUp()
     {
         keyboard = false;
-        keyboardR.enabled = true;
+      //  keyboardR.enabled = true;
     }
     public void MouseDown()
     {
         mouse = true;
-        mouseR.enabled = false;
+     //   mouseR.enabled = false;
     }
     public void MouseUp()
     {
         mouse = false;
-        mouseR.enabled = true;
+     //   mouseR.enabled = true;
+    }
+
+    private void Start()
+    {
+        startMat = screen.material;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(keyboard && mouse)
+        if (pcOn)
         {
-            screen.SetActive(true);
+            powerButton.material = greenLight;
+            if (keyboard && mouse)
+            {
+                screen.material = puzzel;
+            }
+            else if(keyboard && !mouse)
+            {
+                screen.material = connectMouse;
+            }            
+            else if(!keyboard && mouse)
+            {
+                screen.material = connectKeyboard;
+            }
+            else
+            {
+                screen.material = connect;
+            }
         }
         else
         {
-            screen.SetActive(false);
+            screen.material = startMat;
+            powerButton.material = redLight;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.layer == 6 && other.GetComponent<Collider>().isTrigger == false)
+        {
+            if (pcOn)
+            {
+                
+                pcOn = false;
+         //       mouseR.enabled = false;
+         //       keyboardR.enabled = false;
+            }
+            else
+            {
+                
+                pcOn = true;
+         //       if(mouse == false) { mouseR.enabled = true;}
+         //       if (keyboard == false) { keyboardR.enabled = true;}
+            }
         }
     }
 }
