@@ -7,7 +7,7 @@ public class BreakItem : MonoBehaviour
     public GameObject destroyed;
     public XRGrabInteractable2 unlockable;
     public string breakableTag;
-
+    public AudioSource glassBreak;
     void OnTriggerStay(Collider col)
     {
         if (breakableTag != "")
@@ -17,6 +17,7 @@ public class BreakItem : MonoBehaviour
                 unlockable.GetComponent<Rigidbody>().isKinematic = false;
                 unlockable.enabled = true;
                 destroyed.SetActive(true);
+                glassBreak.Play();
                 Destroy(gameObject);
             }
    
@@ -26,6 +27,7 @@ public class BreakItem : MonoBehaviour
             unlockable.GetComponent<Rigidbody>().isKinematic = false;
             unlockable.enabled = true;
             destroyed.SetActive(true);
+            glassBreak.Play();
             Destroy(gameObject);
         }
     }
