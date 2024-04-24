@@ -13,6 +13,9 @@ TagManager:
   - Left Hand
   - Right Hand
   - moveable
+  - Hammer
+  - Hand
+  - Particel
   layers:
   - Default
   - TransparentFX
@@ -36,8 +39,8 @@ TagManager:
   - Locked
   - Draw
   - Table
-  - 
-  - 
+  - Don'tInteractWithSelf
+  - Particels
   - 
   - 
   - 

@@ -4,6 +4,8 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
+using static UnityEditor.Experimental.GraphView.GraphView;
+using static UnityEditor.Progress;
 using static UnityEngine.GraphicsBuffer;
 
 public class ButtonPush : MonoBehaviour
@@ -14,7 +16,8 @@ public class ButtonPush : MonoBehaviour
     public List<int> whatToDo = new List<int>();
     public List<int> floorsToGoTo = new List<int>();
     public openDoor[] doors;
-    public bool isClosed = true;
+    public bool isClosed = true;  
+    public bool isClosing = false;  
     public bool moving = false;
     float duration = 3;
     public Transform movingLight;
@@ -24,6 +27,27 @@ public class ButtonPush : MonoBehaviour
     public Renderer[] floorLights;
     public Material redLight;
     public Material blankLight;
+    public GameObject player;
+    public bool playerInRoom;
+    public Transform[] floors;
+    public Transform elevatorAndPlayerMovement;
+
+    private List<Transform> spawns = new List<Transform>();
+    public Transform spawn1;
+    public Transform spawn12;
+    public Transform spawn19;
+    public Transform spawn25;
+    private List<List<Transform>> listOfListOfItems = new List<List<Transform>>();
+    private List<Transform> itemsInfloor1 = new List<Transform>();
+    private List<Transform> itemsInfloor12 = new List<Transform>();
+    private List<Transform> itemsInfloor19 = new List<Transform>();
+    private List<Transform> itemsInfloor25 = new List<Transform>();
+    private List<List<Transform>> listOfListOfItemsAdded = new List<List<Transform>>();
+    public List<Transform> itemsAddedfloor1 = new List<Transform>();
+    public List<Transform> itemsAddedfloor12 = new List<Transform>();
+    public List<Transform> itemsAddedfloor19 = new List<Transform>();
+    public List<Transform> itemsAddedfloor25 = new List<Transform>();
+    public GameObject[] floorsCopys;
     public void Start()
     {
         lightStartPosition = movingLight.transform.localPosition;
@@ -31,12 +55,34 @@ public class ButtonPush : MonoBehaviour
         {
             door.controller = transform.GetComponent<ButtonPush>();
         }
+        isClosing = false;
+        SaveStartPos(floors[0], itemsInfloor1);
+        SaveStartPos(floors[1], itemsInfloor12);
+        SaveStartPos(floors[2], itemsInfloor19);
+        SaveStartPos(floors[3], itemsInfloor25);
+        listOfListOfItems.Add(itemsInfloor1);
+        listOfListOfItems.Add(itemsInfloor12);
+        listOfListOfItems.Add(itemsInfloor19);
+        listOfListOfItems.Add(itemsInfloor25);
+        listOfListOfItemsAdded.Add(itemsInfloor1);
+        listOfListOfItemsAdded.Add(itemsInfloor12);
+        listOfListOfItemsAdded.Add(itemsInfloor19);
+        listOfListOfItemsAdded.Add(itemsInfloor25);
+        spawns.Add(spawn1);
+        spawns.Add(spawn12);
+        spawns.Add(spawn19);
+        spawns.Add(spawn25);
     }
 
 
 
     private void Update()
     {
+        if((isClosing || isClosed) && !playerInRoom)
+        {
+            whatToDo.Add(-1);
+        }
+
         if (whatToDo.Count > 0 && moving == false)
         {
             if (whatToDo[0] == -2)
@@ -59,6 +105,7 @@ public class ButtonPush : MonoBehaviour
                     door.Open();
                 }
             }
+
             else if (floorsToGoTo.Count <= 0)
             {
                 if (whatToDo[0] == 1)
@@ -84,6 +131,12 @@ public class ButtonPush : MonoBehaviour
                     whatToDo.Add(-2);
                     whatToDo.RemoveAt(0);
                     floorsToGoTo.Add(25);
+                }
+                else if (whatToDo[0] == -3)
+                {
+                    whatToDo.Add(-2);
+                    whatToDo.RemoveAt(0);
+                    floorsToGoTo.Add(-3 );
                 }
             }
         }
@@ -145,13 +198,13 @@ public class ButtonPush : MonoBehaviour
             }
             else if (floorsToGoTo[0] == 25)
             {
-                
+
                 if (currentFloor > 25)
                 {
                     moving = true;
-                    StartCoroutine(move(25, lightTargetPosition,lightStartPosition));
+                    StartCoroutine(move(25, lightTargetPosition, lightStartPosition));
                 }
-                else if(currentFloor < 25) 
+                else if (currentFloor < 25)
                 {
                     moving = true;
                     StartCoroutine(move(25, lightStartPosition, lightTargetPosition));
@@ -161,8 +214,43 @@ public class ButtonPush : MonoBehaviour
                     floorsToGoTo.RemoveAt(0);
                     whatToDo.Add(-1);
                 }
-                
+
             }
+            else if (floorsToGoTo[0] == -3)
+            {
+                moving = true;
+                StartCoroutine(replace(convertToIndex(currentFloor)));
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        
+        if (other.gameObject == player )
+        {
+            playerInRoom = false;
+        }
+        if (other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable"))
+        {
+                Debug.Log(convertToIndex(currentFloor));
+                other.transform.parent = floors[convertToIndex(currentFloor)];
+                listOfListOfItemsAdded[convertToIndex(currentFloor)].Add(other.transform);
+        }
+    } 
+    private void OnTriggerStay(Collider other)
+    {
+        if(other.gameObject == player )
+        {
+            playerInRoom = true;
+        }
+        if(other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable")) 
+        {
+                other.transform.parent = elevatorAndPlayerMovement;
+                if(listOfListOfItemsAdded[convertToIndex(currentFloor)].Contains(other.transform))
+                {
+                    listOfListOfItemsAdded[convertToIndex(currentFloor)].Remove(other.transform);
+                }
         }
     }
 
@@ -188,6 +276,35 @@ public class ButtonPush : MonoBehaviour
         pos.position = new Vector3(pos.position.x, pos.position.y, floor);
         whatToDo.Add(-1);
         SetFloorLight(floor);
+    }
+    IEnumerator replace(int floor)
+    {
+        Vector3 tempPos = floors[floor].position;
+        Quaternion tempRot = floors[floor].rotation;
+        foreach (Transform item in listOfListOfItems[floor]) 
+        {
+         //   if(listOfListOfItemsAdded[floor].Contains(item) == false)
+         //   {
+                Destroy(item.gameObject);
+          //  }
+        }
+        foreach (Transform item in listOfListOfItemsAdded[floor])
+        {
+            item.parent = null;
+        }
+        Destroy(floors[floor].gameObject);
+        GameObject floorCopy = Instantiate(floorsCopys[floor], tempPos, tempRot);
+        foreach (Transform item in listOfListOfItemsAdded[floor])
+        {
+            item.parent = floorCopy.transform;
+           // item.position = spawns[floor].position;
+        }
+        floors[floor] = floorCopy.transform;
+        yield return new WaitForSecondsRealtime(0.5f);
+        moving = false;
+        floorsToGoTo.RemoveAt(0);
+        whatToDo.Add(-1);
+        
     }
 
 
@@ -269,6 +386,41 @@ public class ButtonPush : MonoBehaviour
         {
             floorlight.material = redLight;
         }
+    }
+    private int convertToIndex(int floor)
+    {
+        if (floor == 1)
+        {
+            return (0);
+        }
+        else if (floor == 12)
+        {
+            return (1);
+        }
+        else if (floor == 19)
+        {
+            return (2);
+        }
+        else if (floor == 25)
+        {
+            return (3);
+        }
+        else
+        {
+            return (0);
+        }
+    }
+    void SaveStartPos(Transform obj, List<Transform> objList)
+    {
+        foreach (Transform child in obj.transform)
+        {
+            SaveStartPos(child.transform, objList);
+        }
+        if (obj.GetComponent<Rigidbody>())
+        {
+            objList.Add(obj);
+        }
+        
     }
 
 }

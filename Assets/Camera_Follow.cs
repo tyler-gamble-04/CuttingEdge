@@ -49,9 +49,12 @@ public class Camera_Follow : MonoBehaviour
 
 
     }
-    private void OnTriggerStay()
+    private void OnTriggerStay(Collider col)
     {
-        isTouching = true;
+        if (col.isTrigger == false)
+        {
+            isTouching = true;
+        }
     }
 
     private void OnTriggerExit()

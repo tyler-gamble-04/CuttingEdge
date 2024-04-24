@@ -67,9 +67,12 @@ public class Hand_Physics : MonoBehaviour
     }
     private void OnTriggerStay(Collider col)
     {
-        if (col.tag != ("pickUpable"))
+        if (col.isTrigger == false)
         {
-            isTouching = true;
+            if (col.tag != ("pickUpable"))
+            {
+                isTouching = true;
+            }
         }
         
     }

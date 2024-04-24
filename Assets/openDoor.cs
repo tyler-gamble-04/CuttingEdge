@@ -33,6 +33,7 @@ public class openDoor : MonoBehaviour
 
     private IEnumerator CMove(Vector3 target)
     {
+        controller.isClosing = true;
         float elapsedTime = 0f;
         Vector3 originalPosition = transform.localPosition;
         while (elapsedTime < duration)
@@ -45,11 +46,13 @@ public class openDoor : MonoBehaviour
         transform.localPosition = target;
         currentCoroutine = null;
         controller.isClosed = true;
+        controller.isClosing = false;
     }
 
 
     private IEnumerator OMove(Vector3 target)
     {
+        controller.isClosing = false;
         float elapsedTime = 0f;
         Vector3 originalPosition = transform.localPosition;
         while (elapsedTime < duration)
