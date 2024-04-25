@@ -253,7 +253,7 @@ public class ButtonPush : MonoBehaviour
         {
             foreach (Transform item in itemlist)
             {
-                if(itemsInElevator.Contains(item) == false)
+                if(itemsInElevator.Contains(item) == false && item.parent == elevatorAndPlayerMovement)
                 {
                     item.parent = null;
                 }

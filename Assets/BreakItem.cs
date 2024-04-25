@@ -8,17 +8,19 @@ public class BreakItem : MonoBehaviour
     public XRGrabInteractable2 unlockable;
     public string breakableTag;
     public AudioSource glassBreak;
+    public GameObject item;
+
     void OnTriggerStay(Collider col)
     {
-        if (breakableTag != "")
+        if (item != null)
         {
-            if(col.gameObject.name == breakableTag) 
-            {       
+            if (col.gameObject == item || col.transform.IsChildOf(item.transform))
+            {
                 unlockable.GetComponent<Rigidbody>().isKinematic = false;
                 unlockable.enabled = true;
                 destroyed.SetActive(true);
                 glassBreak.Play();
-                Destroy(gameObject);
+                gameObject.SetActive(false);
             }
    
         }
@@ -28,7 +30,7 @@ public class BreakItem : MonoBehaviour
             unlockable.enabled = true;
             destroyed.SetActive(true);
             glassBreak.Play();
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 }

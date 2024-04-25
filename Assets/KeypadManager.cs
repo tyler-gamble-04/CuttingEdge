@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class KeypadManager : MonoBehaviour
 {
+    public LoadEffect exit;
     public List<int> keys = new List<int>();
     public Renderer[] number1;
     public Renderer[] number2;
@@ -45,6 +46,7 @@ public class KeypadManager : MonoBehaviour
                     ChangeMantieral(keys[1], number2, green);
                     ChangeMantieral(keys[2], number3, green);
                     ChangeMantieral(keys[3], number4, green);
+                    exit.LoadOut();
                 }
                 else
                 {

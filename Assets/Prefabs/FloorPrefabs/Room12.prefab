@@ -14875,6 +14875,7 @@ GameObject:
   - component: {fileID: 6831319141628687998}
   - component: {fileID: 4550341777081835835}
   - component: {fileID: 9128525010985810380}
+  - component: {fileID: 7409522341740661801}
   m_Layer: 0
   m_Name: Floor Count
   m_TagString: Untagged
@@ -14948,6 +14949,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7409522341740661801
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5482704441092157451}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6750077677043868217, guid: 3cf02c303094e6f408deb70b9c4bf99b, type: 3}
 --- !u!1 &5553508225157906850
 GameObject:
   m_ObjectHideFlags: 0
