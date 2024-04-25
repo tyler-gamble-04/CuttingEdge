@@ -32,21 +32,12 @@ public class ButtonPush : MonoBehaviour
     public Transform[] floors;
     public Transform elevatorAndPlayerMovement;
 
-    private List<Transform> spawns = new List<Transform>();
-    public Transform spawn1;
-    public Transform spawn12;
-    public Transform spawn19;
-    public Transform spawn25;
     private List<List<Transform>> listOfListOfItems = new List<List<Transform>>();
     private List<Transform> itemsInfloor1 = new List<Transform>();
     private List<Transform> itemsInfloor12 = new List<Transform>();
     private List<Transform> itemsInfloor19 = new List<Transform>();
     private List<Transform> itemsInfloor25 = new List<Transform>();
-    private List<List<Transform>> listOfListOfItemsAdded = new List<List<Transform>>();
-    public List<Transform> itemsAddedfloor1 = new List<Transform>();
-    public List<Transform> itemsAddedfloor12 = new List<Transform>();
-    public List<Transform> itemsAddedfloor19 = new List<Transform>();
-    public List<Transform> itemsAddedfloor25 = new List<Transform>();
+
     public GameObject[] floorsCopys;
     public void Start()
     {
@@ -64,14 +55,8 @@ public class ButtonPush : MonoBehaviour
         listOfListOfItems.Add(itemsInfloor12);
         listOfListOfItems.Add(itemsInfloor19);
         listOfListOfItems.Add(itemsInfloor25);
-        listOfListOfItemsAdded.Add(itemsInfloor1);
-        listOfListOfItemsAdded.Add(itemsInfloor12);
-        listOfListOfItemsAdded.Add(itemsInfloor19);
-        listOfListOfItemsAdded.Add(itemsInfloor25);
-        spawns.Add(spawn1);
-        spawns.Add(spawn12);
-        spawns.Add(spawn19);
-        spawns.Add(spawn25);
+
+
     }
 
 
@@ -233,9 +218,7 @@ public class ButtonPush : MonoBehaviour
         }
         if (other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable"))
         {
-                Debug.Log(convertToIndex(currentFloor));
                 other.transform.parent = floors[convertToIndex(currentFloor)];
-                listOfListOfItemsAdded[convertToIndex(currentFloor)].Add(other.transform);
         }
     } 
     private void OnTriggerStay(Collider other)
@@ -247,10 +230,6 @@ public class ButtonPush : MonoBehaviour
         if(other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable")) 
         {
                 other.transform.parent = elevatorAndPlayerMovement;
-                if(listOfListOfItemsAdded[convertToIndex(currentFloor)].Contains(other.transform))
-                {
-                    listOfListOfItemsAdded[convertToIndex(currentFloor)].Remove(other.transform);
-                }
         }
     }
 
@@ -288,17 +267,8 @@ public class ButtonPush : MonoBehaviour
                 Destroy(item.gameObject);
           //  }
         }
-        foreach (Transform item in listOfListOfItemsAdded[floor])
-        {
-            item.parent = null;
-        }
         Destroy(floors[floor].gameObject);
         GameObject floorCopy = Instantiate(floorsCopys[floor], tempPos, tempRot);
-        foreach (Transform item in listOfListOfItemsAdded[floor])
-        {
-            item.parent = floorCopy.transform;
-           // item.position = spawns[floor].position;
-        }
         floors[floor] = floorCopy.transform;
         yield return new WaitForSecondsRealtime(0.5f);
         moving = false;
