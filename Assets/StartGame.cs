@@ -14,14 +14,15 @@ public class StartGame : MonoBehaviour
     public float startIntensity = 0f; // Starting intensity of the color adjustment
     private float currentIntensity; // Current intensity of the color adjustment
     public Transform xrOrgin;
-    public Transform StartPos;
+    public Transform StartPosGame;
+    public Transform StartPosMenu;
     public Material green;
     public Material red;
     public Renderer outline;
 
     void OnCollisionEnter(Collision collision)
     {
-        if(ohb.ready == true) { StartCoroutine(ChangeIntensityOverTime()); }
+        if(ohb.ready == true) { StartCoroutine(ChangeIntensityOverTime(StartPosGame)); }
        
        
     }
@@ -39,7 +40,13 @@ public class StartGame : MonoBehaviour
             outline.material = red;
         }
     }
-    IEnumerator ChangeIntensityOverTime()
+    public void moveBack()
+    {
+        targetIntensity = -20;
+        startIntensity = 0;
+        StartCoroutine(moveBackDelay(StartPosMenu));
+    }
+    IEnumerator ChangeIntensityOverTime(Transform startPos)
     {
         float timer = 0f;
         while (timer < duration)
@@ -59,14 +66,22 @@ public class StartGame : MonoBehaviour
         {
             finalColorAdjustments.postExposure.value = currentIntensity;
         }
-        xrOrgin.position = StartPos.position;
+        xrOrgin.position = startPos.position;
+        xrOrgin.rotation = startPos.rotation;
         targetIntensity = 0;
         startIntensity = -20;
-        StartCoroutine(ChangeIntensityBack());
+        StartCoroutine(ChangeIntensityBack(startPos));
 
     }
 
-    IEnumerator ChangeIntensityBack()
+    IEnumerator moveBackDelay(Transform startPos)
+    {
+        yield return new WaitForSecondsRealtime(0.5f);
+        StartCoroutine(ChangeIntensityOverTime(StartPosMenu));
+    }
+
+
+        IEnumerator ChangeIntensityBack(Transform startPos)
     {
         float timer = 0f;
         while (timer < duration)
@@ -86,7 +101,8 @@ public class StartGame : MonoBehaviour
         {
             finalColorAdjustments.postExposure.value = currentIntensity;
         }
-        xrOrgin.position = StartPos.position;
+        xrOrgin.position = startPos.position;
+        xrOrgin.rotation = startPos.rotation;
 
 
     }

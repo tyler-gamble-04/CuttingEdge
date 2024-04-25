@@ -18,6 +18,7 @@ public class KeyboardMouse : MonoBehaviour
     public Material connectKeyboard;
     public Material puzzel;
     private Material startMat;
+    public AudioSource sound;
     // Start is called before the first frame update
     public void KeyboardDown()
     {
@@ -79,6 +80,7 @@ public class KeyboardMouse : MonoBehaviour
     {
         if (other.gameObject.layer == 6 && other.GetComponent<Collider>().isTrigger == false)
         {
+            sound.Play();
             if (pcOn)
             {
                 

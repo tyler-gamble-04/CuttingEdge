@@ -8,6 +8,9 @@ public class openDoor : MonoBehaviour
     public float duration = 2.0f;
     private Coroutine currentCoroutine = null;
     public ButtonPush controller;
+    public AudioClip openSound;
+    public AudioClip closeSound;
+    public AudioSource sound;
 
     private void Start()
     {
@@ -33,6 +36,11 @@ public class openDoor : MonoBehaviour
 
     private IEnumerator CMove(Vector3 target)
     {
+        if(sound != null)
+        {
+            sound.clip = closeSound;
+            sound.Play();
+        }
         controller.isClosing = true;
         float elapsedTime = 0f;
         Vector3 originalPosition = transform.localPosition;
@@ -52,6 +60,11 @@ public class openDoor : MonoBehaviour
 
     private IEnumerator OMove(Vector3 target)
     {
+        if (sound != null)
+        {
+            sound.clip = openSound;
+            sound.Play();
+        }
         controller.isClosing = false;
         float elapsedTime = 0f;
         Vector3 originalPosition = transform.localPosition;

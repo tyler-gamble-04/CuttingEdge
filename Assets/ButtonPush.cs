@@ -4,9 +4,9 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
-using static UnityEditor.Experimental.GraphView.GraphView;
-using static UnityEditor.Progress;
-using static UnityEngine.GraphicsBuffer;
+//using static UnityEditor.Experimental.GraphView.GraphView;
+//using static UnityEditor.Progress;
+//using static UnityEngine.GraphicsBuffer;
 
 public class ButtonPush : MonoBehaviour
 {

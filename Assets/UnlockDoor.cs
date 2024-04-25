@@ -8,10 +8,11 @@ public class UnlockDoor : MonoBehaviour
     public Renderer doorLock;
     public Material greenLight;
 
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.name == "KeyCard")
         {
+            transform.GetComponent<AudioSource>().Play();
             door.isKinematic = false;
             doorLock.material = greenLight;
         }
