@@ -32,7 +32,8 @@ public class button : MonoBehaviour
     {
         if (other.gameObject.layer != 0 && other.GetComponent<Collider>().isTrigger == false)
         {
-            istouching=true;
+            transform.GetComponent<AudioSource>().Play();
+            istouching =true;
             Transform[] childTransforms = transform.GetComponentsInChildren<Transform>();
             foreach (Transform child in childTransforms)
             {

@@ -32,11 +32,13 @@ public class ButtonPush : MonoBehaviour
     public Transform[] floors;
     public Transform elevatorAndPlayerMovement;
 
+    public AudioSource music;
+    public List<Transform> itemsInElevator = new List<Transform>();
     private List<List<Transform>> listOfListOfItems = new List<List<Transform>>();
-    private List<Transform> itemsInfloor1 = new List<Transform>();
-    private List<Transform> itemsInfloor12 = new List<Transform>();
-    private List<Transform> itemsInfloor19 = new List<Transform>();
-    private List<Transform> itemsInfloor25 = new List<Transform>();
+    public List<Transform> itemsInfloor1 = new List<Transform>();
+    public List<Transform> itemsInfloor12 = new List<Transform>();
+    public List<Transform> itemsInfloor19 = new List<Transform>();
+    public List<Transform> itemsInfloor25 = new List<Transform>();
 
     public GameObject[] floorsCopys;
     public void Start()
@@ -216,9 +218,10 @@ public class ButtonPush : MonoBehaviour
         {
             playerInRoom = false;
         }
-        if (other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable"))
+        if (other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable") && other.transform.parent == elevatorAndPlayerMovement)
         {
-                other.transform.parent = floors[convertToIndex(currentFloor)];
+            other.transform.parent = null;//floors[convertToIndex(currentFloor)];
+            itemsInElevator.Remove(other.transform);
         }
     } 
     private void OnTriggerStay(Collider other)
@@ -229,14 +232,33 @@ public class ButtonPush : MonoBehaviour
         }
         if(other.GetComponent<Rigidbody>() && (other.tag == "Particel" || other.tag == "pickUpable")) 
         {
-                other.transform.parent = elevatorAndPlayerMovement;
+            if (itemsInElevator.Contains(other.transform) == false)
+            {
+                itemsInElevator.Add(other.transform);
+            }
+           other.transform.parent = elevatorAndPlayerMovement;
         }
     }
 
     IEnumerator move(int floor, Vector3 Start, Vector3 target)
     {
+        music.Play();
         controllerL.SendHapticImpulse(0.5f, 3);
         controllerR.SendHapticImpulse(0.5f, 3);
+        foreach (Transform item in itemsInElevator)
+        {
+            item.parent = elevatorAndPlayerMovement;
+        }
+        foreach(List<Transform> itemlist in listOfListOfItems)
+        {
+            foreach (Transform item in itemlist)
+            {
+                if(itemsInElevator.Contains(item) == false)
+                {
+                    item.parent = null;
+                }
+            }
+        }
         ZeroFloorLights();
         float elapsedTime = 0f;
         movingLight.localPosition = Start;
@@ -253,6 +275,7 @@ public class ButtonPush : MonoBehaviour
         floorsToGoTo.RemoveAt(0);
         moving = false;
         pos.position = new Vector3(pos.position.x, pos.position.y, floor);
+        music.Stop();
         whatToDo.Add(-1);
         SetFloorLight(floor);
     }
@@ -262,14 +285,25 @@ public class ButtonPush : MonoBehaviour
         Quaternion tempRot = floors[floor].rotation;
         foreach (Transform item in listOfListOfItems[floor]) 
         {
-         //   if(listOfListOfItemsAdded[floor].Contains(item) == false)
-         //   {
+ 
+            if (itemsInElevator.Contains(item) == false)
+            {
                 Destroy(item.gameObject);
-          //  }
+            }
+            else
+            {
+                int i = itemsInElevator.IndexOf(item);
+                Destroy(item.gameObject);
+                itemsInElevator.RemoveAt(i);
+            }
         }
+        listOfListOfItems[floor].Clear();
         Destroy(floors[floor].gameObject);
         GameObject floorCopy = Instantiate(floorsCopys[floor], tempPos, tempRot);
+        SaveStartPos(floorCopy.transform, listOfListOfItems[floor]);
         floors[floor] = floorCopy.transform;
+
+
         yield return new WaitForSecondsRealtime(0.5f);
         moving = false;
         floorsToGoTo.RemoveAt(0);
