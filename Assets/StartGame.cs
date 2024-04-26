@@ -24,8 +24,6 @@ public class StartGame : MonoBehaviour
     {
         if(ohb.ready == true) { StartCoroutine(ChangeIntensityOverTime(StartPosGame)); }
        
-       
-    }
     private void OnTriggerStay(Collider other)
     {
         if (ohb.ready == true && other.gameObject.layer == 6)
@@ -105,6 +103,5 @@ public class StartGame : MonoBehaviour
         xrOrgin.rotation = startPos.rotation;
 
 
-    }
 
 }
