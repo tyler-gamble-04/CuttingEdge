@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 1550646490}
-  m_IndirectSpecularColor: {r: 0.17276902, g: 0.21589214, b: 0.2978262, a: 1}
+  m_IndirectSpecularColor: {r: 0.17276844, g: 0.21589246, b: 0.2978263, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2469,7 +2469,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 302663431}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bf296fc962d7184ab14ad1841598d5f, type: 3}
   m_Name: 
@@ -20377,6 +20377,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 613268607221700565, guid: 3740c34bffc2fb8429d00ca33720c60e,
         type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 613268607221700565, guid: 3740c34bffc2fb8429d00ca33720c60e,
+        type: 3}
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 583603219}
@@ -20690,6 +20695,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 2102149848}
+    - target: {fileID: 3724770337470246223, guid: 3740c34bffc2fb8429d00ca33720c60e,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3789064517577390590, guid: 3740c34bffc2fb8429d00ca33720c60e,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -20730,6 +20740,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 879005020}
+    - target: {fileID: 4392129519680578498, guid: 3740c34bffc2fb8429d00ca33720c60e,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4392129519680578498, guid: 3740c34bffc2fb8429d00ca33720c60e,
         type: 3}
       propertyPath: m_InteractionManager
@@ -20843,7 +20858,7 @@ PrefabInstance:
     - target: {fileID: 7433883345171131613, guid: 3740c34bffc2fb8429d00ca33720c60e,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7502667773796090674, guid: 3740c34bffc2fb8429d00ca33720c60e,
         type: 3}

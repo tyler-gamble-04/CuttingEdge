@@ -18,6 +18,7 @@ public class BreakItem : MonoBehaviour
             {
                 unlockable.GetComponent<Rigidbody>().isKinematic = false;
                 unlockable.enabled = true;
+                ChangeLayers(unlockable.gameObject, 13);
                 destroyed.SetActive(true);
                 glassBreak.Play();
                 gameObject.SetActive(false);
@@ -28,9 +29,23 @@ public class BreakItem : MonoBehaviour
         {
             unlockable.GetComponent<Rigidbody>().isKinematic = false;
             unlockable.enabled = true;
+            ChangeLayers(unlockable.gameObject, 13);
             destroyed.SetActive(true);
             glassBreak.Play();
             gameObject.SetActive(false);
+        }
+    }
+
+    void ChangeLayers(GameObject obj, int layer)
+    {
+        // Change the layer of the current game object
+        obj.layer = layer;
+
+        // Iterate through each child
+        foreach (Transform child in obj.transform)
+        {
+            // Recursively call this function for each child
+            ChangeLayers(child.gameObject, layer);
         }
     }
 }

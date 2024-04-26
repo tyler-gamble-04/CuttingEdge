@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6142122852646248031}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6387,7 +6387,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8779870455483156402}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7328,7 +7328,7 @@ GameObject:
   - component: {fileID: 6087135324602472619}
   - component: {fileID: 8523029913922245146}
   - component: {fileID: 2879198342480809782}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Hammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9915,7 +9915,7 @@ GameObject:
   - component: {fileID: 7196975880490248063}
   - component: {fileID: 4839336993854464737}
   - component: {fileID: 5063214037184657151}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: KeyCard
   m_TagString: pickUpable
   m_Icon: {fileID: 0}
@@ -10506,7 +10506,7 @@ GameObject:
   - component: {fileID: 2674475515715277691}
   - component: {fileID: 5384189660096647675}
   - component: {fileID: 6132698474202796694}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Hammer
   m_TagString: pickUpable
   m_Icon: {fileID: 0}
@@ -10929,7 +10929,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3193172409347717208}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14778,7 +14778,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 547931526122285403}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17236,7 +17236,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6762414807212166625}
-  m_Layer: 13
+  m_Layer: 19
   m_Name: Socket
   m_TagString: Untagged
   m_Icon: {fileID: 0}

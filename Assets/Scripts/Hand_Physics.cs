@@ -20,7 +20,7 @@ public class Hand_Physics : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if(Vector3.Distance(target.position, transform.position) > 0.5f && controllerTrigger.inWall == false)
+        if(Vector3.Distance(target.position, transform.position) > 0.1f && controllerTrigger.inWall == false)
         {
             isTouching = false;
         }

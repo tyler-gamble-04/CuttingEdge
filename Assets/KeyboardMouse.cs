@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class KeyboardMouse : MonoBehaviour
 {
-    bool keyboard = false;
-    bool mouse = false;
-    bool pcOn = false;
+    public bool keyboard = false;
+    public bool mouse = false;
+    public bool pcOn = false;
     public Renderer keyboardR;
     public Renderer mouseR;
     public Renderer screen;

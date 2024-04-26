@@ -59,8 +59,9 @@ public class unlock : MonoBehaviour
         {
             panting.isKinematic = false;
             magnify.isKinematic = false;
+            magnify.GetComponent<XRGrabInteractable2>().enabled = true;
+            panting.GetComponent<XRGrabInteractable2>().enabled = true;
             ChangeLayers(panting.gameObject, 13);
-      
             ChangeLayers(magnify.gameObject, 13);
         }
     }
