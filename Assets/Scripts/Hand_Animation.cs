@@ -41,7 +41,8 @@ public class Hand_Animation : MonoBehaviour
     [Header("Settings")]  
     public GameObject Item;
     public bool isHolding;
-    public XRDirectInteractor interactable;
+    public XRDirectInteractor thisInteractable;
+    public Hand_Animation otherItem;
 
     void Start()
     {
@@ -188,7 +189,7 @@ public class Hand_Animation : MonoBehaviour
     {
 
         isHolding = true;
-        Item = interactable.GetOldestInteractableSelected().GetAttachTransform(interactable).parent.gameObject;
+        Item = thisInteractable.GetOldestInteractableSelected().GetAttachTransform(thisInteractable).parent.gameObject;
         ChangeLayers(Item, 7);
 
     }
@@ -198,6 +199,7 @@ public class Hand_Animation : MonoBehaviour
         ChangeLayers(Item, 7);
         isHolding = false;
         StartCoroutine(WaitToDrop());
+        
     }
 
     void OnTriggerStay(Collider other)
@@ -220,10 +222,20 @@ public class Hand_Animation : MonoBehaviour
             ChangeLayers(Item, 18);
         }
         yield return new WaitForSecondsRealtime(0.5f);
+
         if (isHolding == false)
         {
-            ChangeLayers(Item, 13);
-            Item = null;
+            if (otherItem.Item != Item)
+            {
+                ChangeLayers(Item, 13);
+                Item = null;
+            }
+            else
+            {
+                ChangeLayers(Item, 7);
+                Item = null;
+            }
+
         }
     }
 

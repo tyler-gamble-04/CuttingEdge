@@ -6734,7 +6734,7 @@ Rigidbody:
   m_GameObject: {fileID: 832977513}
   serializedVersion: 4
   m_Mass: 20
-  m_Drag: 10
+  m_Drag: 3
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -6781,7 +6781,7 @@ HingeJoint:
   m_UseAcceleration: 0
   m_Limits:
     min: 0
-    max: 110
+    max: 105
     bounciness: 0
     bounceMinVelocity: 0.2
     contactDistance: 0
@@ -13453,6 +13453,11 @@ PrefabInstance:
       objectReference: {fileID: 1687580057}
     - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
         type: 3}
+      propertyPath: otherItem
+      value: 
+      objectReference: {fileID: 1606797004}
+    - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
+        type: 3}
       propertyPath: interactable
       value: 
       objectReference: {fileID: 1687580055}
@@ -13462,6 +13467,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6558622148059887818, guid: c348712bda248c246b8c49b3db54643f,
         type: 3}
+    - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
+        type: 3}
+      propertyPath: thisInteractable
+      value: 
+      objectReference: {fileID: 1687580055}
     - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
         type: 3}
       propertyPath: press.m_Reference
@@ -29620,7 +29630,17 @@ PrefabInstance:
       objectReference: {fileID: 328069812}
     - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
         type: 3}
+      propertyPath: otherItem
+      value: 
+      objectReference: {fileID: 306638865}
+    - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
+        type: 3}
       propertyPath: interactable
+      value: 
+      objectReference: {fileID: 328069810}
+    - target: {fileID: 1716850009375338534, guid: 8d61a5594142d7542a398e91222db0fc,
+        type: 3}
+      propertyPath: thisInteractable
       value: 
       objectReference: {fileID: 328069810}
     - target: {fileID: 5583076830592326623, guid: 8d61a5594142d7542a398e91222db0fc,
