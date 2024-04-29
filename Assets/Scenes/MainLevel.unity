@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 1550646490}
-  m_IndirectSpecularColor: {r: 0.17276902, g: 0.21589214, b: 0.2978262, a: 1}
+  m_IndirectSpecularColor: {r: 0.17276844, g: 0.21589246, b: 0.2978263, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -517,7 +517,6 @@ Transform:
   - {fileID: 832977514}
   - {fileID: 1257726102}
   - {fileID: 1956578690}
-  - {fileID: 1932839190}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
 --- !u!1 &107675794
@@ -6724,6 +6723,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1692241090}
+  - {fileID: 1932839190}
   m_Father: {fileID: 57700217}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 180}
 --- !u!54 &832977515
@@ -12389,7 +12389,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: efde81460f594364b812b2c7f4ef517a,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 170
+      value: -170
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: efde81460f594364b812b2c7f4ef517a,
         type: 3}
@@ -18067,57 +18067,57 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 57700217}
+    m_TransformParent: {fileID: 832977514}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 170
+      value: 1.8888885
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 170
+      value: 1.7894734
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 170
+      value: 1.6999995
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.009
+      value: 0.003955558
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.331
+      value: -0.00034999973
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.035
+      value: 0.013306317
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
@@ -18143,7 +18143,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: 76edae81c9c02d3449b749a521ae0473, type: 2}
+      objectReference: {fileID: 2100000, guid: cc9cb5c2551077a41b657130b143072f, type: 2}
     - target: {fileID: 919132149155446097, guid: ddb82df0e39a51c4593d39de4c4fe4c4,
         type: 3}
       propertyPath: m_Name
@@ -27466,6 +27466,11 @@ PrefabInstance:
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 583603219}
+    - target: {fileID: 2644072688486253693, guid: 71ba7b8e3273e554eb16c0806281b30d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.089
+      objectReference: {fileID: 0}
     - target: {fileID: 2671644033469771983, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
       propertyPath: m_Mesh
@@ -27486,6 +27491,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1068079082}
+    - target: {fileID: 3299042148017228987, guid: 71ba7b8e3273e554eb16c0806281b30d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.018
+      objectReference: {fileID: 0}
     - target: {fileID: 4345651425520569651, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
       propertyPath: m_Mesh
@@ -27496,6 +27506,11 @@ PrefabInstance:
       propertyPath: m_InteractionManager
       value: 
       objectReference: {fileID: 583603219}
+    - target: {fileID: 4839928159854908866, guid: 71ba7b8e3273e554eb16c0806281b30d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.463
+      objectReference: {fileID: 0}
     - target: {fileID: 4865483793590968946, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
       propertyPath: m_LocalScale.x
@@ -27519,12 +27534,12 @@ PrefabInstance:
     - target: {fileID: 4865483793590968946, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8822
+      value: 0.8715
       objectReference: {fileID: 0}
     - target: {fileID: 4865483793590968946, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.1183
+      value: -0.1265
       objectReference: {fileID: 0}
     - target: {fileID: 5127807636621250891, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
@@ -27541,6 +27556,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1092781330}
+    - target: {fileID: 6013579525958211302, guid: 71ba7b8e3273e554eb16c0806281b30d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.463
+      objectReference: {fileID: 0}
     - target: {fileID: 6132698474202796694, guid: 71ba7b8e3273e554eb16c0806281b30d,
         type: 3}
       propertyPath: m_InteractionManager
