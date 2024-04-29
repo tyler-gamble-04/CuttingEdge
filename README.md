@@ -91,3 +91,17 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+
+## WalkThrough
+Take the elevator to Room 19. Break glass with the (skeleton) hand. Use the hammer to break the skeleton's ribs, revealing the keycard.
+
+Take Elevator to Room 12. Unlock Door with the Keycard. Turn on the computer and read the monitor. Find the keyboard and mouse (under the trash bin and behind the door) and put it on the table.
+
+The monitor puzzle tells you to swap the paintings with the objects in the order listed. Take paintings off the wall, and replace them with the correct items (From left to right: Gun, Torch, Watch). The red painting will pop off revealing a magnifying glass.
+
+Take Elevator to Room 25. Look through magnifying glass to reveal the hidden scrawls (The closer it is to your face the more you can see at once). Find the number order written around the room (25 12 19 1).
+
+Find the image of the magnifying glass looking at the elevator numbers, and follow the arrows to see the elevator number change. (The panel says 25 normally, through the magnifying glass it becomes 4). The floors are lying. Check each floor for the changed number (go to other floors and look through magnifying glass at the number change).
+
+Put these numbers in order given earlier (25 12 19 1) to become (4 2 9 7). Return to Room 1. Input the numbers you found in the order you found (4297) onto the keypad on the wall. 
