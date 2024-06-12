@@ -16,6 +16,13 @@ TagManager:
   - Hammer
   - Hand
   - Particel
+  - Target
+  - Revelal
+  - Bullet
+  - BulletReload
+  - gun
+  - FxTemporaire
+  - reloadArea
   layers:
   - Default
   - TransparentFX
@@ -24,25 +31,25 @@ TagManager:
   - Water
   - UI
   - Hand
-  - PickUp
+  - 
   - Body
   - Player
   - HidenLayer
   - WhenNotHiddenLayer
   - head
-  - item
+  - Spawners
   - Controler
-  - Finger
-  - Buttons
-  - Socket
-  - Item2
-  - Locked
-  - Draw
-  - Table
-  - Don'tInteractWithSelf
-  - Particels
-  - PostProcessing
+  - Guns
   - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - Don'tInteractWithSelf
+  - 
+  - PostProcessing
+  - Crosshair
   - 
   - 
   - 

@@ -2415,9 +2415,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 852.9999389648438,
-            "y": 1575.0,
-            "width": 208.00006103515626,
+            "x": 931.0,
+            "y": 1559.0,
+            "width": 208.0,
             "height": 302.0
         }
     },
@@ -3768,8 +3768,8 @@
     "m_ObjectId": "7dde27c33bc74c8a885bb4519db4116e",
     "m_Title": "Detect edges based on world-space normals",
     "m_Position": {
-        "x": -1881.0,
-        "y": 598.0
+        "x": -1487.9998779296875,
+        "y": 642.0
     }
 }
 
@@ -5490,10 +5490,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1116.0,
-            "y": 1575.0,
-            "width": 127.9998779296875,
-            "height": 93.9998779296875
+            "x": 1190.0,
+            "y": 1596.0,
+            "width": 128.0001220703125,
+            "height": 94.0
         }
     },
     "m_Slots": [
@@ -6639,10 +6639,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 338.0,
-            "y": 1013.9999389648438,
-            "width": 167.9998779296875,
-            "height": 34.00006103515625
+            "x": 235.99998474121095,
+            "y": 809.0,
+            "width": 168.00001525878907,
+            "height": 34.0
         }
     },
     "m_Slots": [

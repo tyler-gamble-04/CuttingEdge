@@ -4,7 +4,7 @@
 PhysicsManager:
   m_ObjectHideFlags: 0
   serializedVersion: 14
-  m_Gravity: {x: 0, y: -9.81, z: 0}
+  m_Gravity: {x: 0, y: -6, z: 0}
   m_DefaultMaterial: {fileID: 0}
   m_BounceThreshold: 2
   m_DefaultMaxDepenetrationVelocity: 10
@@ -18,7 +18,7 @@ PhysicsManager:
   m_ClothInterCollisionDistance: 0.1
   m_ClothInterCollisionStiffness: 0.2
   m_ContactsGeneration: 1
-  m_LayerCollisionMatrix: 7f7fffffff6effffff6effffff6effffff6effffff6effff3f2cf3ff3eecfbff016efbff3f2ffbffff6fffffff6fffff0100fbffff6fffffbf6df6ff8000ffffffbffeffffffffff3fecfbffbfbfffffffffdfffffffcfffffffbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+  m_LayerCollisionMatrix: 7fffffffffeefffffffeffffffeeffffffeeffffffeeffff3facf3ff3eecfbff01eefbff3faffbffffefffffffefffff05a0fbffff7fffffbfedf6ffffdfffffffbffeffffffffff3fecfbffbfbfffffffffdfffffffcfffffffbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   m_SimulationMode: 0
   m_AutoSyncTransforms: 0
   m_ReuseCollisionCallbacks: 0
